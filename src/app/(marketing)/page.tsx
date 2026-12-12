@@ -1,4 +1,15 @@
 import type { Metadata } from "next";
+import { FaqSection } from "@/components/sections/faq-section";
+import { FeaturedDemosSection } from "@/components/sections/featured-demos-section";
+import { FinalCtaSection } from "@/components/sections/final-cta-section";
+import { HeroSection } from "@/components/sections/hero-section";
+import { IndustriesSection } from "@/components/sections/industries-section";
+import { ProcessSection } from "@/components/sections/process-section";
+import { ServicesSection } from "@/components/sections/services-section";
+import { SolutionsSection } from "@/components/sections/solutions-section";
+import { TechnologySection } from "@/components/sections/technology-section";
+import { TrustExpertiseSection } from "@/components/sections/trust-expertise-section";
+import { WhyChooseUsSection } from "@/components/sections/why-choose-us-section";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -10,16 +21,18 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
-      <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-        {siteConfig.tagline}
-      </p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
-        {siteConfig.name}
-      </h1>
-      <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {siteConfig.description}
-      </p>
-    </main>
+    <>
+      <HeroSection />
+      <TrustExpertiseSection />
+      <ServicesSection />
+      <SolutionsSection />
+      <IndustriesSection />
+      <WhyChooseUsSection />
+      <ProcessSection />
+      <FeaturedDemosSection />
+      <TechnologySection />
+      <FaqSection />
+      <FinalCtaSection />
+    </>
   );
 }

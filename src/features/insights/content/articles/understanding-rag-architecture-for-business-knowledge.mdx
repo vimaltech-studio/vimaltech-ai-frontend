@@ -1,0 +1,48 @@
+Businesses rarely need a language model retrained from scratch. In most internal knowledge and customer-support use cases, the core challenge is connecting an existing model to verified, up-to-date company documents without fabricating answers.
+
+**Retrieval-Augmented Generation (RAG)** solves this by separating *reasoning* (handled by the language model) from *organizational memory* (managed in a searchable document index).
+
+## Why Standard LLM Prompts Fall Short
+
+Out-of-the-box language models rely on static training weights. When asked about internal policies, product specifications, or recent pricing rules, a standalone model either refuses or guesses plausibly sounding details.
+
+<Callout title="Key Engineering Principle">
+Never rely on model memory for volatile business facts. Keep source documents in a versioned index and inject only relevant, authorized passages into the prompt context.
+</Callout>
+
+## Core Components of a Production-Oriented RAG Pipeline
+
+A reliable RAG system is a software pipeline with clear boundaries, not a single prompt call:
+
+1. **Document Ingestion & Normalization**: Parse PDFs, Markdown, and structured exports into clean text while preserving headings and table context.
+2. **Chunking & Metadata Tagging**: Split documents into coherent passages tagged with `documentId`, `section`, `updatedAt`, and `accessRole`.
+3. **Hybrid Retrieval**: Combine semantic vector similarity with keyword search so exact product codes, SKUs, and acronyms are never missed.
+4. **Permission Filtering**: Enforce role-based access constraints in the database query *before* passages reach the model.
+5. **Grounded Synthesis & Citations**: Instruct the model to answer strictly from retrieved passages and cite source titles, or return an explicit fallback when evidence is absent.
+
+## Representative Retrieval Flow
+
+```ts
+interface RetrievalQuery {
+  question: string;
+  userRoles: string[];
+  topK: number;
+}
+
+// Enforce access control at the retrieval boundary, not only in prompts
+export function buildAccessFilter(roles: string[]) {
+  return {
+    allowedRoles: { $in: roles },
+  };
+}
+```
+
+## Common Pitfalls to Avoid
+
+- **Stale Document Indexes**: Without incremental re-indexing when SOPs change, teams lose trust in answers quickly.
+- **Unbounded Chunk Sizes**: Overly large chunks dilute relevance; overly small chunks strip away surrounding caveats.
+- **Missing Fallback Paths**: A support or knowledge assistant should explicitly state when no supporting document exists rather than speculating.
+
+## Practical Next Steps
+
+If your organization is evaluating a private knowledge assistant or support platform, start by auditing your highest-value document sources and access rules. Explore our [AI Knowledge Assistant demonstration](/case-studies#ai-knowledge-assistant) or review our [AI Integration service](/services/ai-integration) to see how RAG integrates with existing software stacks.

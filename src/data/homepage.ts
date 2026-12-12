@@ -293,7 +293,7 @@ export const featuredDemos: readonly DemoProjectItem[] = [
     summary:
       "Multi-channel support assistant architecture combining knowledge-base retrieval, intent routing, and human escalation.",
     capabilities: ["RAG Retrieval", "Ticket Triage", "Human Handoff"],
-    href: "/case-studies",
+    href: "/case-studies#ai-customer-support-platform",
   },
   {
     title: "AI Knowledge Assistant",
@@ -302,7 +302,7 @@ export const featuredDemos: readonly DemoProjectItem[] = [
     summary:
       "Private enterprise document search and Q&A interface with source citations and role-aware access patterns.",
     capabilities: ["Document Indexing", "Cited Answers", "Access Control"],
-    href: "/case-studies",
+    href: "/case-studies#ai-knowledge-assistant",
   },
   {
     title: "AI Document Intelligence",
@@ -311,7 +311,7 @@ export const featuredDemos: readonly DemoProjectItem[] = [
     summary:
       "Structured extraction pipeline converting PDFs, invoices, and forms into validated JSON ready for ERP or database ingestion.",
     capabilities: ["Schema Extraction", "Validation Rules", "API Export"],
-    href: "/case-studies",
+    href: "/case-studies#ai-document-intelligence",
   },
   {
     title: "AI Business Automation",
@@ -320,7 +320,7 @@ export const featuredDemos: readonly DemoProjectItem[] = [
     summary:
       "Automated operational pipeline connecting inbound inquiries, classification, CRM updates, and notification triggers.",
     capabilities: ["Workflow Routing", "CRM Sync", "Audit Logging"],
-    href: "/case-studies",
+    href: "/case-studies#ai-business-automation",
   },
 ];
 

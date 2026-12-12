@@ -7,11 +7,12 @@ export type ServiceInterest =
 export interface ContactInquiryPayload {
   fullName: string;
   businessEmail: string;
-  company: string;
+  company?: string;
   country: string;
   serviceInterestedIn: ServiceInterest;
   projectBudgetRange?: string;
   projectDescription: string;
+  privacyAccepted: boolean;
 }
 
 export interface ContactInquiryResponse {

@@ -15,3 +15,15 @@ export type {
   ConsultationRequestPayload,
   ConsultationRequestResponse,
 } from "./consultation";
+export type {
+  Article,
+  ArticleCoverImage,
+  ArticleDefinition,
+  ArticleSeo,
+  ArticleStatus,
+  Author,
+  Category,
+  CategoryId,
+  Publisher,
+  TocHeading,
+} from "./article";

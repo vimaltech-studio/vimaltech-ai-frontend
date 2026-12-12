@@ -55,10 +55,10 @@ export default function ServicesOverviewPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section className="relative overflow-hidden border-b border-border bg-background py-14 sm:py-20">
+      <section className={cn(designSystem.hero.section, "py-14 sm:py-20")}>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-accent)_0%,transparent_55%)] opacity-60"
+          className={designSystem.hero.glow}
         />
 
         <Container className="relative">

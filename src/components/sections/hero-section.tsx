@@ -4,20 +4,21 @@ import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { designSystem } from "@/config/design";
 import { heroData } from "@/data/homepage";
 import { cn } from "@/lib/utils/cn";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background py-16 sm:py-20 lg:py-28">
+    <section className={cn(designSystem.hero.section, "py-16 sm:py-20 lg:py-28")}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-accent)_0%,transparent_55%)] opacity-60"
+        className={designSystem.hero.glow}
       />
 
       <Container className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <Badge variant="brand" className="px-3 py-1 text-xs font-semibold">
+          <Badge variant="brand" className={designSystem.hero.badge}>
             {heroData.eyebrow}
           </Badge>
 
@@ -68,7 +69,7 @@ export function HeroSection() {
         </div>
 
         <div className="lg:col-span-5">
-          <Card className="border-border bg-surface-subtle/80">
+          <Card className="border-blue-200/80 bg-white/95 shadow-md backdrop-blur-xs dark:border-border dark:bg-surface-subtle/80 dark:shadow-none">
             <CardHeader className="border-b border-border pb-4">
               <p className="text-xs font-semibold uppercase tracking-widest text-brand">
                 Core Capabilities

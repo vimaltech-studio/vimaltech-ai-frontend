@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
@@ -42,9 +43,45 @@ export async function generateMetadata({
   });
 }
 
-export default async function InsightsCategoryPage({
-  params,
-}: CategoryPageProps) {
+function CategoryLoadingSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading category insights">
+      <div className={cn(designSystem.hero.section, "py-14 sm:py-20")}>
+        <Container className="space-y-5">
+          <div className="h-4 w-48 animate-pulse rounded bg-muted" />
+          <div className="h-6 w-32 animate-pulse rounded-full bg-muted" />
+          <div className="h-10 w-2/3 animate-pulse rounded bg-muted sm:h-12" />
+          <div className="h-5 w-full max-w-2xl animate-pulse rounded bg-muted" />
+          <div className="flex flex-wrap gap-2 pt-4">
+            <div className="h-8 w-24 animate-pulse rounded-full bg-muted" />
+            <div className="h-8 w-36 animate-pulse rounded-full bg-muted" />
+            <div className="h-8 w-44 animate-pulse rounded-full bg-muted" />
+          </div>
+        </Container>
+      </div>
+
+      <div
+        className={cn(
+          designSystem.section.default,
+          "border-b border-border bg-surface-subtle"
+        )}
+      >
+        <Container className="space-y-8">
+          <div className="space-y-2">
+            <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+            <div className="h-8 w-56 animate-pulse rounded bg-muted" />
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="h-64 animate-pulse rounded-lg border border-border bg-card" />
+            <div className="h-64 animate-pulse rounded-lg border border-border bg-card" />
+          </div>
+        </Container>
+      </div>
+    </div>
+  );
+}
+
+async function InsightsCategoryView({ params }: CategoryPageProps) {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) {
@@ -146,5 +183,13 @@ export default async function InsightsCategoryPage({
 
       <FinalCtaSection />
     </>
+  );
+}
+
+export default function InsightsCategoryPage({ params }: CategoryPageProps) {
+  return (
+    <Suspense fallback={<CategoryLoadingSkeleton />}>
+      <InsightsCategoryView params={params} />
+    </Suspense>
   );
 }

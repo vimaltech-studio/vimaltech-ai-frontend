@@ -1,7 +1,9 @@
 import { Container } from "@/components/layout/container";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/shared/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
+import { designSystem } from "@/config/design";
 import { CategoryNavigation } from "@/features/insights/components/category-navigation";
+import { cn } from "@/lib/utils/cn";
 import type { Category, CategoryId } from "@/types";
 
 interface InsightsHeroProps {
@@ -22,10 +24,10 @@ export function InsightsHero({
   activeCategorySlug,
 }: InsightsHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background py-14 sm:py-20">
+    <section className={cn(designSystem.hero.section, "py-14 sm:py-20")}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-accent)_0%,transparent_55%)] opacity-60"
+        className={designSystem.hero.glow}
       />
       <Container className="relative">
         <Breadcrumbs items={breadcrumbs} />

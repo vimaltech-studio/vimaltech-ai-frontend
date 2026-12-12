@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { siteConfig } from "@/config/site";
 import { Container } from "./container";
 
@@ -25,23 +27,24 @@ export function SiteFooter() {
       <Container className="py-12 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3 lg:col-span-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-md bg-brand text-xs font-bold text-brand-foreground"
-              >
-                VT
-              </span>
-              <span>{siteConfig.name}</span>
-            </Link>
+            <BrandLogo />
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
               {siteConfig.description}
             </p>
             <p className="text-xs text-muted-foreground">
               Serving {siteConfig.markets.join(", ")} · {siteConfig.pricingModel}
+            </p>
+            <p className="text-xs font-semibold text-foreground">
+              Parent Website:{" "}
+              <a
+                href="https://vimaltech.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+              >
+                <span>vimaltech.dev</span>
+                <ExternalLink aria-hidden="true" className="h-3 w-3" />
+              </a>
             </p>
           </div>
 
@@ -79,7 +82,18 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {siteConfig.name}. All rights reserved.</p>
+          <p>
+            © 2026 Vimal Tech AI Services. A service subdivision of{" "}
+            <a
+              href="https://vimaltech.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand hover:underline"
+            >
+              Vimal Tech
+            </a>
+            .
+          </p>
           <Link
             href={siteConfig.primaryCta.href}
             className="font-medium text-brand hover:underline"

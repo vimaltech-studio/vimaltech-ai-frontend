@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Calendar, Clock, User } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
+import { designSystem } from "@/config/design";
 import { formatArticleDate } from "@/features/insights/lib/article-utils";
+import { cn } from "@/lib/utils/cn";
 import type { Article, Author, Category } from "@/types";
 
 interface ArticleHeaderProps {
@@ -17,8 +19,12 @@ export function ArticleHeader({
   author,
 }: ArticleHeaderProps) {
   return (
-    <header className="border-b border-border bg-background py-12 sm:py-16">
-      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+    <header className={cn(designSystem.hero.section, "py-12 sm:py-16")}>
+      <div
+        aria-hidden="true"
+        className={designSystem.hero.glow}
+      />
+      <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },

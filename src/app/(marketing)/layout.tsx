@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
@@ -14,6 +15,7 @@ export default function MarketingLayout({
         {children}
       </main>
       <SiteFooter />
+      <ScrollToTop />
     </div>
   );
 }
